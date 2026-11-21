@@ -10,7 +10,7 @@ app.use(express.json());
 const PORT = process.env.PORT || 4000;
 const OPENAI_URL = process.env.OPENAI_BASE_URL || "https://api.openai.com";
 
-console.log("Starting server with config:", { PORT, DATABASE_URL: process.env.DATABASE_URL });
+console.log("Starting server on port", PORT);
 
 app.get("/", (req, res) => {
   res.send("Support API is running");

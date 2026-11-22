@@ -56,6 +56,11 @@ app.post("/ask", async (req, res) => {
   res.json({ answer });
 });
 
+app.get("/health", async (req, res) => {
+  try { await pool.query("SELECT 1"); res.json({ status: "ok" }); }
+  catch { res.status(503).json({ status: "db_down" }); }
+});
+
 init().then(() => {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 });

@@ -10,8 +10,12 @@ export default function Home() {
   const [form, setForm] = useState({ customer: "", subject: "", message: "" });
 
   async function loadTickets() {
-    const res = await fetch(`${API}/tickets`);
-    setTickets(await res.json());
+    try {
+      const res = await fetch(`${API}/tickets`);
+      if (res.ok) setTickets(await res.json());
+    } catch {
+      // ignore: the list simply stays empty
+    }
   }
 
   useEffect(() => {
@@ -21,24 +25,37 @@ export default function Home() {
   async function ask(e) {
     e.preventDefault();
     setAnswer("Thinking...");
-    const res = await fetch(`${API}/ask`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
-    });
-    const data = await res.json();
-    setAnswer(data.answer);
+    try {
+      const res = await fetch(`${API}/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const data = await res.json();
+      setAnswer(res.ok ? data.answer : data.error);
+    } catch {
+      setAnswer("Something went wrong. Please try again.");
+    }
   }
 
   async function createTicket(e) {
     e.preventDefault();
-    await fetch(`${API}/tickets`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setForm({ customer: "", subject: "", message: "" });
-    loadTickets();
+    try {
+      const res = await fetch(`${API}/tickets`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        alert(data.error);
+        return;
+      }
+      setForm({ customer: "", subject: "", message: "" });
+      loadTickets();
+    } catch {
+      alert("Something went wrong. Please try again.");
+    }
   }
 
   return (

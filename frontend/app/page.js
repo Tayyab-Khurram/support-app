@@ -62,7 +62,7 @@ export default function Home() {
     <main>
       <h1>Support Desk v2</h1>
 
-      <h2>Ask the AI assistant</h2>
+      <h2>Ask the OpenAI AI assistant</h2>
       <form onSubmit={ask}>
         <input
           value={question}

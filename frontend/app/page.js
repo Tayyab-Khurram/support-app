@@ -60,7 +60,7 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Support Desk v2</h1>
+      <h1>Support Desk v3 prod</h1>
 
       <h2>Ask the OpenAI AI assistant</h2>
       <form onSubmit={ask}>

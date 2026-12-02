@@ -1,5 +1,10 @@
 # Support Desk
 
+## Client's Description
+<img width="1917" height="970" alt="image" src="https://github.com/user-attachments/assets/cf5e86af-0183-4d1f-9dce-2871a54a4f87" />
+
+### You can check it out from here: https://www.upwork.com/jobs/Fix-web-app-deployment-and-stop-the-feature-from-crashing-AWS-Docker_~022119209176886635653
+
 A small customer support web app.
 
 - Frontend: Next.js (port 3000)
